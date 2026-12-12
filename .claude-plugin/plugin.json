@@ -1,0 +1,20 @@
+{
+  "name": "deals-hunter-radar",
+  "version": "1.0.0",
+  "description": "Universal deals, freebies, and price-drop hunting radar skill with S/A/B/C worth-buying ratings, exact countdowns, hidden-pitfall audits, and Warm Bento interactive HTML reports.",
+  "license": "MIT",
+  "keywords": [
+    "agent-skill",
+    "deals",
+    "steam",
+    "epic-games",
+    "ai-pricing",
+    "warm-bento",
+    "antigravity",
+    "claude-code",
+    "cursor"
+  ],
+  "skills": [
+    "./skills/deals-hunter-radar"
+  ]
+}

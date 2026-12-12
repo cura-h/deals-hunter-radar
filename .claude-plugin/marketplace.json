@@ -1,0 +1,11 @@
+{
+  "name": "deals-hunter-radar",
+  "description": "Universal deals, freebies, and price-drop hunting radar skill for gaming (Steam/Epic), AI APIs, SaaS, and cloud promotions.",
+  "plugins": [
+    {
+      "name": "deals-hunter-radar",
+      "description": "Hunt discounts & freebies with S/A/B/C worth-buying ratings, exact countdowns, pitfall audits, and Warm Bento HTML reports.",
+      "source": "./"
+    }
+  ]
+}

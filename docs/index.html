@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>deals-hunter-radar · Warm Bento Interactive Live Demo</title>
+  <style>
+    :root {
+      --bg-cream: #F6F1E7;
+      --ink-primary: #2C241E;
+      --ink-secondary: #5E5248;
+      --border-warm: #E8DFD1;
+      --accent-blue: #2B629B;
+      --accent-warn: #D4622A;
+      --accent-sage: #2E6F56;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 12% 6%, rgba(252, 236, 227, 0.85) 0%, transparent 38%),
+        radial-gradient(circle at 88% 10%, rgba(230, 240, 234, 0.72) 0%, transparent 38%);
+      color: var(--ink-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      line-height: 1.62;
+      padding: 28px 18px 64px;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; }
+    .hero {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 20px;
+    }
+    .hero h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+    .hero p { font-size: 13.5px; color: var(--ink-secondary); margin-top: 4px; }
+    .mode-switch {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      background: rgba(255,255,255,0.85); padding: 8px 12px; border-radius: 18px;
+      border: 1px solid var(--border-warm); margin-bottom: 20px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border-warm); background: #FFF; color: var(--ink-secondary);
+      padding: 7px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--ink-primary); color: #FAF6F0; border-color: var(--ink-primary); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 18px; }
+    .card {
+      border-radius: 20px; padding: 20px 22px; border: 1px solid var(--border-warm);
+      background: #FFF; box-shadow: 0 8px 24px rgba(44, 36, 30, 0.05);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card-s { background: #E6F0EA; border-color: #C7DFD1; }
+    .card-a { background: #FBF4DE; border-color: #EDDCAE; }
+    .card-red { background: #FCECE3; border-color: #F2D2C0; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .title { font-size: 16px; font-weight: 800; }
+    .grade { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; color: #FFF; white-space: nowrap; }
+    .g-s { background: #1F6046; }
+    .g-a { background: #B86B14; }
+    .g-red { background: #C83A1A; }
+    .pitfall {
+      margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+      background: rgba(255,255,255,0.75); border-left: 3px solid var(--accent-warn);
+      font-size: 12.5px; color: var(--ink-secondary);
+    }
+    .verdict {
+      margin-top: 8px; padding: 7px 10px; border-radius: 10px;
+      background: rgba(46, 111, 86, 0.12); font-size: 12.5px; font-weight: 700; color: #1F6046;
+    }
+    .chip {
+      display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; text-decoration: none;
+      background: #E2EEF9; color: #1E548C; margin-top: 12px; margin-right: 6px;
+    }
+    .chip:hover { background: #2B629B; color: #FFF; }
+    .footer { text-align: center; font-size: 12.5px; color: #8B7E74; margin-top: 28px; }
+    @media (max-width: 780px) { .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <h1>🎯 deals-hunter-radar · Warm Bento Live Demo</h1>
+        <p>Universal Agent Skill for Gaming Sales, Freebies, AI APIs &amp; Pitfall-Audited Price Tracking</p>
+      </div>
+      <a class="chip" href="https://github.com/cura-h/deals-hunter-radar" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+    </header>
+
+    <div class="mode-switch">
+      <button class="tab-btn active" onclick="switchTab('gaming', this)">🎮 Demo 1: Steam Winter Sale &amp; Epic Freebies</button>
+      <button class="tab-btn" onclick="switchTab('ai', this)">🤖 Demo 2: AI API Deals &amp; Deprecations</button>
+    </div>
+
+    <!-- DEMO 1: GAMING -->
+    <div id="panel-gaming" class="panel active">
+      <div class="grid-2">
+        <article class="card card-s">
+          <div>
+            <div class="top"><div class="title">Epic Holiday Mystery Freebie</div><span class="grade g-s">S-Tier · $0</span></div>
+            <p style="font-size:13.5px;color:#5E5248;">Zero-cost weekly/holiday mystery freebies. Claim permanently during the 7-day window before the next mystery title unlocks.</p>
+            <div class="pitfall">⚠️ <strong>Pitfall Check:</strong> Some third-party titles require linking a publisher launcher; always claim first, decide later.</div>
+            <div class="verdict">✅ Verdict: Zero-cost must-claim. Check Epic before buying on Steam during holiday sales.</div>
+          </div>
+          <div><a class="chip" href="https://store.epicgames.com/free-games" target="_blank" rel="noopener noreferrer">Epic Free Games ↗</a></div>
+        </article>
+
+        <article class="card card-s">
+          <div>
+            <div class="top"><div class="title">Hollow Knight / Slay the Spire</div><span class="grade g-s">S-Tier · Historical Low</span></div>
+            <p style="font-size:13.5px;color:#5E5248;">Overwhelmingly Positive indie masterpieces dropping 50%–75% off during Steam seasonal sales with zero paid DLC traps.</p>
+            <div class="pitfall">⚠️ <strong>Pitfall Check:</strong> Wait for the Steam seasonal sale kickoff rather than buying at full price days beforehand.</div>
+            <div class="verdict">✅ Verdict: Best dollars-per-hour value in PC gaming; verify historical low on SteamDB.</div>
+          </div>
+          <div>
+            <a class="chip" href="https://store.steampowered.com/app/367520/Hollow_Knight/" target="_blank" rel="noopener noreferrer">Steam Store ↗</a>
+            <a class="chip" href="https://steamdb.info/app/367520/" target="_blank" rel="noopener noreferrer">SteamDB ↗</a>
+          </div>
+        </article>
+
+        <article class="card card-a">
+          <div>
+            <div class="top"><div class="title">Balatro</div><span class="grade g-a">A-Tier · Shallow Discount</span></div>
+            <p style="font-size:13.5px;color:#5E5248;">Addictive poker roguelike deckbuilder. Discounts typically stay around 20%–25% off due to massive demand.</p>
+            <div class="pitfall">⚠️ <strong>Pitfall Check:</strong> Rarely sees deep 50%+ cuts—don't wait forever if you want to play now.</div>
+            <div class="verdict">⚖️ Verdict: Grab at 20%+ off if you love deckbuilders.</div>
+          </div>
+          <div><a class="chip" href="https://store.steampowered.com/app/2379780/Balatro/" target="_blank" rel="noopener noreferrer">Steam Store ↗</a></div>
+        </article>
+
+        <article class="card card-red">
+          <div>
+            <div class="top"><div class="title">Pre-Sale Anti-Regret Rules</div><span class="grade g-red">Watchlist</span></div>
+            <p style="font-size:13.5px;color:#5E5248;">1) Always check SteamDB historical lows. 2) Check "Complete Your Collection" bundles for extra 10% off. 3) Check Epic mystery drops before checking out.</p>
+          </div>
+          <div><a class="chip" href="https://steamdb.info/" target="_blank" rel="noopener noreferrer">Open SteamDB ↗</a></div>
+        </article>
+      </div>
+    </div>
+
+    <!-- DEMO 2: AI -->
+    <div id="panel-ai" class="panel">
+      <div class="grid-2">
+        <article class="card card-s">
+          <div>
+            <div class="top"><div class="title">Off-Peak &amp; Prompt Caching</div><span class="grade g-s">S-Tier · Evergreen</span></div>
+            <p style="font-size:13.5px;color:#5E5248;">Combine off-peak 50% automatic discounts with Prompt Caching (75%–90% savings) without locking into expiring monthly plans.</p>
+            <div class="pitfall">⚠️ <strong>Pitfall Check:</strong> Watch peak-hour UTC windows on weekdays; weekends &amp; holidays stay discounted all day.</div>
+            <div class="verdict">✅ Verdict: Safest long-term cost optimization with zero wasted quota.</div>
+          </div>
+          <div><a class="chip" href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer">DeepSeek Pricing ↗</a></div>
+        </article>
+
+        <article class="card card-a">
+          <div>
+            <div class="top"><div class="title">Monthly Token Plans</div><span class="grade g-a">A-Tier · Audit Fine Print</span></div>
+            <p style="font-size:13.5px;color:#5E5248;">Deeply discounted first-month bundles from cloud platforms can save 50%+ for heavy batch workloads.</p>
+            <div class="pitfall">⚠️ <strong>Pitfall Check:</strong> Unused monthly credits typically DO NOT roll over, and some coding plans restrict usage to specific CLI tools.</div>
+            <div class="verdict">⚖️ Verdict: Exhaust free new-user quotas before buying any monthly pack.</div>
+          </div>
+          <div><a class="chip" href="https://ai.google.dev/pricing" target="_blank" rel="noopener noreferrer">Gemini Pricing ↗</a></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="footer">
+      Generated by <strong>deals-hunter-radar</strong> · MIT Licensed Open-Source Agent Skill
+    </div>
+  </div>
+
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + id).classList.add('active');
+    }
+  </script>
+</body>
+</html>
