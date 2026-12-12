@@ -8,7 +8,14 @@
 [![Agent Skill](https://img.shields.io/badge/Standard-SKILL.md-D4622A.svg)](SKILL.md)
 [![Platforms](https://img.shields.io/badge/Works_With-Antigravity_%7C_Claude_Code_%7C_Cursor_%7C_Codex-2B629B.svg)](#installation)
 
-**[English](README.md) · [简体中文](README.zh-CN.md) · [Live Warm Bento Demo ↗](https://cura-h.github.io/deals-hunter-radar/)**
+**[English](README.md) · [简体中文](README.zh-CN.md) · [Live Interactive Demo ↗](https://cura-h.github.io/deals-hunter-radar/)**
+
+<br/>
+
+<img src="assets/demo-steam-epic.jpg" alt="deals-hunter-radar Warm Bento Live Preview" width="760" />
+
+<sub><i>Real output generated from one prompt — Warm Bento UI, S/A/B/C worth-buying ratings, exact countdowns, pitfall alerts &amp; direct Steam / SteamDB / Epic links.</i><br/>
+<a href="https://cura-h.github.io/deals-hunter-radar/examples/steam-epic-2026.html">🎮 Open Full Steam &amp; Epic Interactive Sample ↗</a> · <a href="https://cura-h.github.io/deals-hunter-radar/examples/ai-deals-2026.html">🤖 Open Full AI API Deals &amp; Deprecations Sample ↗</a></sub>
 
 </div>
 

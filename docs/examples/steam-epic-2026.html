@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam 2026 冬促（50元内独立神作）&amp; Epic 喜加一雷达 | 2026.12.12</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 22px 18px 56px;
+      background-color: #F6F1E7;
+      background-image:
+        radial-gradient(circle at 12% 6%, rgba(252, 236, 227, 0.85) 0%, transparent 38%),
+        radial-gradient(circle at 88% 10%, rgba(230, 240, 234, 0.72) 0%, transparent 38%);
+      color: #2C241E;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      line-height: 1.62; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    .inline-link { color: #2B629B; font-weight: 800; text-decoration: none; border-bottom: 1.5px solid rgba(43, 98, 155, 0.35); }
+    .inline-link:hover { color: #D4622A; border-bottom-color: #D4622A; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; text-decoration: none; background: #F4EFE7; color: #2C241E;
+      border: 1px solid rgba(44, 36, 30, 0.13); transition: all 0.16s ease; white-space: nowrap;
+    }
+    .chip:hover { background: #2C241E; color: #FAF6F0; transform: translateY(-1px); }
+    .chip-blue { background: #E2EEF9; color: #1E548C; border-color: rgba(43, 98, 155, 0.25); }
+    .chip-blue:hover { background: #2B629B; color: #FFF; }
+    .chip-sage { background: #DDEEE5; color: #1F6046; border-color: rgba(46, 111, 86, 0.25); }
+    .chip-sage:hover { background: #2E6F56; color: #FFF; }
+    .chip-warn { background: #FCE3D2; color: #AD3F10; border-color: rgba(212, 98, 42, 0.3); }
+    .chip-warn:hover { background: #D4622A; color: #FFF; }
+
+    .filter-nav {
+      position: sticky; top: 10px; z-index: 30; display: flex; flex-wrap: wrap; gap: 8px;
+      background: rgba(246, 241, 231, 0.94); backdrop-filter: blur(10px);
+      padding: 10px 14px; border-radius: 18px; border: 1px solid #E8DFD1;
+      box-shadow: 0 6px 18px rgba(44, 36, 30, 0.06); margin-bottom: 20px;
+    }
+    .f-btn {
+      border: 1px solid #E8DFD1; background: #FFF; color: #5E5248;
+      padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .f-btn.active { background: #2C241E; color: #FAF6F0; border-color: #2C241E; }
+    .section-card {
+      background: #FFF; border: 1px solid #E8DFD1; border-radius: 22px;
+      padding: 22px 24px; box-shadow: 0 10px 26px rgba(44, 36, 30, 0.05); margin-bottom: 20px;
+    }
+    .section-card.hidden { display: none; }
+    .deal-card {
+      border-radius: 16px; padding: 16px 18px; border: 1px solid #E8DFD1;
+      background: #FCFBF8; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .deal-s { background: #E6F0EA; border-color: #C7DFD1; }
+    .deal-a { background: #FBF4DE; border-color: #EDDCAE; }
+    .deal-red { background: #FCECE3; border-color: #F2D2C0; }
+    .grade { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .grade-s { background: #1F6046; color: #FFF; }
+    .grade-a { background: #B86B14; color: #FFF; }
+    .grade-urgent { background: #C83A1A; color: #FFF; }
+    .timeline {
+      margin-top: 8px; font-size: 12px; color: #5E5248; display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 6px; background: rgba(44, 36, 30, 0.045); padding: 6px 10px; border-radius: 8px;
+    }
+    .pitfall {
+      margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.75); border-left: 3px solid #D4622A; font-size: 12.5px; color: #5E5248;
+    }
+    .verdict {
+      margin-top: 8px; padding: 7px 10px; border-radius: 10px;
+      background: rgba(46, 111, 86, 0.11); font-size: 12.5px; font-weight: 700; color: #1F6046;
+    }
+    .verdict-warn { background: rgba(184, 107, 20, 0.12); color: #8F5408; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="flex flex-wrap items-center justify-between gap-3 mb-4 px-1">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-sm" style="background: linear-gradient(135deg, #FCE3D2, #F5C7AC);">🎮</div>
+        <div>
+          <h1 class="text-2xl font-extrabold tracking-tight text-[#2C241E] m-0">Steam 2026 冬促 &amp; Epic 喜加一雷达</h1>
+          <div class="text-xs sm:text-sm text-[#5E5248] mt-0.5">由 deals-hunter-radar 技能驱动 · 基准日 2026-12-12 · 50元以内高口碑独立神作史低评估</div>
+        </div>
+      </div>
+      <div class="bg-white border border-[#E8DFD1] px-4 py-1.5 rounded-full text-xs font-extrabold text-[#C83A1A] shadow-sm">❄️ Steam 冬促倒计时 5 天（12/18 02:00 开启）</div>
+    </header>
+
+    <nav class="filter-nav">
+      <button class="f-btn active" data-filter="all">📑 全部查看</button>
+      <button class="f-btn" data-filter="epic">🎁 今日 0 元喜加一</button>
+      <button class="f-btn" data-filter="indie-s">🔥 S级 · 冬促闭眼冲</button>
+      <button class="f-btn" data-filter="indie-a">⭐ A级 · 按需抢</button>
+      <button class="f-btn" data-filter="pitfalls">🚨 防背刺指南</button>
+      <button class="f-btn" data-filter="combos">🧮 抄作业组合</button>
+    </nav>
+
+    <!-- 今日 0 元喜加一 -->
+    <section class="section-card" data-block="epic" style="background: linear-gradient(135deg, #FFFDF9 0%, #E6F0EA 100%);">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-lg font-extrabold text-[#2C241E]">🎁 今日立刻 0 元入库：Epic 圣诞首款神秘游戏</h2>
+        <span class="grade grade-urgent">🔥 仅剩 5 天 · 12/17 截止</span>
+      </div>
+      <article class="deal-card deal-s">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-extrabold text-base"><a class="inline-link" href="https://store.epicgames.com/free-games" target="_blank" rel="noopener noreferrer">《碧海黑帆 豪华版》（Skull and Bones Deluxe Edition）↗</a></div>
+            <span class="grade grade-s">🔥 S 级 · ¥0 白嫖</span>
+          </div>
+          <div class="timeline">
+            <span>📅 免费期：<strong>2026-12-10</strong> → <strong>2026-12-17（北京时间 12/18 00:00 截）</strong></span>
+            <span class="text-[#C83A1A] font-extrabold">倒计时 5 天 · 之后解锁第 2 款神秘游戏</span>
+          </div>
+          <p class="text-sm text-[#5E5248] mt-2"><strong>硬核算账：</strong>育碧 3A 航海游戏豪华版平时售价数百元，Epic 圣诞活动首周直接 <strong>¥0 永久入库</strong>。</p>
+          <div class="pitfall">⚠️ <strong>防踩坑：</strong>游戏本体评价褒贬不一，且启动需绑定 Ubisoft Connect 账号；但 0 元喜加一绝不亏，领了可以不玩、不能没有！</div>
+          <div class="verdict">✅ 结论：今天花 10 秒点一下入库，顺手设好 12/18 闹钟蹲下一款神秘游戏。</div>
+        </div>
+        <div class="mt-3">
+          <a class="chip chip-sage" href="https://store.epicgames.com/free-games" target="_blank" rel="noopener noreferrer">直达 Epic 免费游戏页领取 ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- S 级：50 元以内冬促闭眼冲 -->
+    <section class="section-card" data-block="indie-s">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-[#2C241E]">🔥 S 级 · 12/18 Steam 冬促 50 元内闭眼冲（全“好评如潮”）</h2>
+          <p class="text-xs text-[#5E5248] mt-0.5">请先全部加入愿望单，等 <strong>北京时间 12/18 凌晨 02:00</strong> 冬促开闸核对 SteamDB 史低后入手！</p>
+        </div>
+        <span class="grade grade-s">百小时级神作</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="deal-card deal-s">
+          <div>
+            <div class="flex justify-between items-center gap-2">
+              <div class="font-extrabold text-[15px]"><a class="inline-link" href="https://store.steampowered.com/app/367520/Hollow_Knight/" target="_blank" rel="noopener noreferrer">《空洞骑士》Hollow Knight ↗</a></div>
+              <span class="grade grade-s">史低 ~¥24–29</span>
+            </div>
+            <div class="timeline"><span>📅 蹲守窗口：<strong>12/18 02:00 – 1/5 02:00</strong></span><span class="text-[#1F6046] font-extrabold">常年 -50%</span></div>
+            <p class="text-sm text-[#5E5248] mt-2">银河恶魔城巅峰艺术品，手绘美术 + 史诗地图 + 硬核 Boss 战，不到 30 元提供 60–100+ 小时体验。</p>
+            <div class="pitfall">⚠️ <strong>避坑确认：</strong>4 个大型扩展内容包<strong>全部免费内置</strong>，无任何 DLC 刺客；唯一门槛是前期容易迷路且 Boss 偏硬核。</div>
+            <div class="verdict">✅ 结论：性价比最恐怖的独立神作，只要半价直接闭眼冲。</div>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a class="chip chip-blue" href="https://store.steampowered.com/app/367520/Hollow_Knight/" target="_blank" rel="noopener noreferrer">Steam 商店 ↗</a>
+            <a class="chip" href="https://steamdb.info/app/367520/" target="_blank" rel="noopener noreferrer">SteamDB 查史低 ↗</a>
+          </div>
+        </article>
+
+        <article class="deal-card deal-s">
+          <div>
+            <div class="flex justify-between items-center gap-2">
+              <div class="font-extrabold text-[15px]"><a class="inline-link" href="https://store.steampowered.com/app/646570/Slay_the_Spire/" target="_blank" rel="noopener noreferrer">《杀戮尖塔》Slay the Spire ↗</a></div>
+              <span class="grade grade-s">史低 ~¥22–25</span>
+            </div>
+            <div class="timeline"><span>📅 蹲守窗口：<strong>12/18 02:00 – 1/5 02:00</strong></span><span class="text-[#1F6046] font-extrabold">常年骨折 -75%</span></div>
+            <p class="text-sm text-[#5E5248] mt-2">卡牌构筑肉鸽鼻祖，4 大职业 + 极其严谨的数值设计，Steam 创意工坊自带海量免费高质 Mod，玩上千小时不腻。</p>
+            <div class="pitfall">⚠️ <strong>防踩坑：</strong>切勿原价（¥85）买！大促常打 -75% 跌破 25 元，且无任何付费 DLC。</div>
+            <div class="verdict">✅ 结论：策略党必入，25 元以内性价比天花板。</div>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a class="chip chip-blue" href="https://store.steampowered.com/app/646570/Slay_the_Spire/" target="_blank" rel="noopener noreferrer">Steam 商店 ↗</a>
+            <a class="chip" href="https://steamdb.info/app/646570/" target="_blank" rel="noopener noreferrer">SteamDB 查史低 ↗</a>
+          </div>
+        </article>
+
+        <article class="deal-card deal-s">
+          <div>
+            <div class="flex justify-between items-center gap-2">
+              <div class="font-extrabold text-[15px]"><a class="inline-link" href="https://store.steampowered.com/app/413150/Stardew_Valley/" target="_blank" rel="noopener noreferrer">《星露谷物语》Stardew Valley ↗</a></div>
+              <span class="grade grade-s">史低 ~¥24–30</span>
+            </div>
+            <div class="timeline"><span>📅 蹲守窗口：<strong>12/18 02:00 – 1/5 02:00</strong></span><span class="text-[#1F6046] font-extrabold">-40% ~ -50%</span></div>
+            <p class="text-sm text-[#5E5248] mt-2">国民级模拟经营种田神作，钓鱼/下矿/社交/多人联机一应俱全，作者多年持续免费大更新，极度解压。</p>
+            <div class="pitfall">⚠️ <strong>避坑确认：</strong>纯买断无内购无 DLC，电脑配置零门槛（核显流畅跑）。</div>
+            <div class="verdict">✅ 结论：休闲养老首选，冬促 30 元以内闭眼收。</div>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a class="chip chip-blue" href="https://store.steampowered.com/app/413150/Stardew_Valley/" target="_blank" rel="noopener noreferrer">Steam 商店 ↗</a>
+            <a class="chip" href="https://steamdb.info/app/413150/" target="_blank" rel="noopener noreferrer">SteamDB 查史低 ↗</a>
+          </div>
+        </article>
+
+        <article class="deal-card deal-s">
+          <div>
+            <div class="flex justify-between items-center gap-2">
+              <div class="font-extrabold text-[15px]"><a class="inline-link" href="https://store.steampowered.com/app/1145360/Hades/" target="_blank" rel="noopener noreferrer">《哈迪斯》Hades ↗</a></div>
+              <span class="grade grade-s">史低 ~¥31–40</span>
+            </div>
+            <div class="timeline"><span>📅 蹲守窗口：<strong>12/18 02:00 – 1/5 02:00</strong></span><span class="text-[#1F6046] font-extrabold">-60% ~ -75%</span></div>
+            <p class="text-sm text-[#5E5248] mt-2">动作肉鸽天花板：极爽快的打击手感 + 顶级希腊神话美术配乐 + “死了也能推剧情”的神仙叙事。</p>
+            <div class="pitfall">⚠️ <strong>防踩坑：</strong>注意区分《Hades》一代与二代；预算 50 元以内优先冲打折力度极大的一代，体验完整度 100%。</div>
+            <div class="verdict">✅ 结论：动作爽游首选，40 元以内非常香。</div>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a class="chip chip-blue" href="https://store.steampowered.com/app/1145360/Hades/" target="_blank" rel="noopener noreferrer">Steam 商店 ↗</a>
+            <a class="chip" href="https://steamdb.info/app/1145360/" target="_blank" rel="noopener noreferrer">SteamDB 查史低 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- A 级：按需抢 -->
+    <section class="section-card" data-block="indie-a">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-lg font-extrabold text-[#2C241E]">⭐ A 级 · 按需抢（折扣幅度小但极度上头）</h2>
+        <span class="grade grade-a">不等骨折可直接入</span>
+      </div>
+      <article class="deal-card deal-a">
+        <div>
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div class="font-extrabold text-[15px]"><a class="inline-link" href="https://store.steampowered.com/app/2379780/Balatro/" target="_blank" rel="noopener noreferrer">《小丑牌》Balatro ↗</a></div>
+            <span class="grade grade-a">史低 ~¥43–48（-20%~-25%）</span>
+          </div>
+          <p class="text-sm text-[#5E5248] mt-2">现象级扑克牌组构筑肉鸽，用逆天小丑牌组合打出上亿点数，属于“再来一局就睡觉”的时间黑洞。</p>
+          <div class="pitfall">⚠️ <strong>防踩坑：</strong>该作人气太高，折扣长期坚挺在 -20% 左右，几乎不打骨折；如果冬促能跌到 ¥45 左右即可直接入手，不必苦等。</div>
+          <div class="verdict verdict-warn">⚖️ 结论：喜欢爽快数值爆炸与牌组构筑的玩家极推荐；追求大折扣性价比的优先选上面 4 款。</div>
+        </div>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <a class="chip chip-blue" href="https://store.steampowered.com/app/2379780/Balatro/" target="_blank" rel="noopener noreferrer">Steam 商店 ↗</a>
+          <a class="chip" href="https://steamdb.info/app/2379780/" target="_blank" rel="noopener noreferrer">SteamDB 查史低 ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- 防背刺红榜 -->
+    <section class="section-card" data-block="pitfalls" style="background: linear-gradient(180deg, #FDF2EC 0%, #FFFFFF 35%);">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-lg font-extrabold text-[#2C241E]">🚨 2026 冬促前 3 条防背刺红线</h2>
+        <span class="grade grade-urgent">必看避坑</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm text-[#5E5248]">
+        <div class="deal-card deal-red"><strong>1. 忍住这 5 天别买原价！</strong><br/>12/18 凌晨 02:00 全站冬促开闸，这 5 天内非史低日常折扣一律只加愿望单。</div>
+        <div class="deal-card deal-red"><strong>2. 下单前必看捆绑包（Bundle）</strong><br/>Steam 许多独立游戏有“凑齐捆绑包折上再打 9 折”，买单款前先滑到商店页下方看 Bundle。</div>
+        <div class="deal-card deal-red"><strong>3. 盯紧 Epic 12/18 圣诞连送</strong><br/>先看 Epic 当天送什么再在 Steam 买单，避免刚在 Steam 买完转头 Epic 白送！</div>
+      </div>
+    </section>
+
+    <!-- 抄作业组合 -->
+    <section class="section-card" data-block="combos" style="background: linear-gradient(180deg, #EFF7F2 0%, #FFFFFF 35%);">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-lg font-extrabold text-[#2C241E]">🧮 直接抄作业：按预算选冬促组合</h2>
+        <span class="grade grade-s">3 套方案</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-[#5E5248]">
+        <div class="deal-card"><div><strong class="text-[#1F6046]">🥇 ¥0 白嫖党</strong><p class="mt-1">今天立刻领 Epic《碧海黑帆 豪华版》，定好 12/18 凌晨闹钟继续白嫖圣诞第 2 款神秘游戏。</p></div></div>
+        <div class="deal-card"><div><strong class="text-[#2B629B]">🥈 ¥50 极限预算党（两款带走）</strong><p class="mt-1">12/18 冬促直冲 <strong>《空洞骑士》(~¥29) + 《杀戮尖塔》(~¥22)</strong>（或换《星露谷物语》），50 块玩出 300 小时。</p></div></div>
+        <div class="deal-card"><div><strong class="text-[#B86B14]">🥉 ¥100 全家桶党</strong><p class="mt-1">12/18 冬促拿下 <strong>《哈迪斯》+《小丑牌》+《空洞骑士》</strong>（合计约 ¥100），动作+策略+探索一步到位。</p></div></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const fBtns = document.querySelectorAll('.f-btn');
+    const blocks = document.querySelectorAll('[data-block]');
+    fBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        fBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const t = btn.dataset.filter;
+        blocks.forEach(bl => bl.classList.toggle('hidden', t !== 'all' && bl.dataset.block !== t));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>

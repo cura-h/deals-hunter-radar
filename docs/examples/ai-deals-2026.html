@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 优惠羊毛与停服迁移专项雷达（6个月全景）| 2026.12.12</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 22px 18px 56px;
+      background-color: #F6F1E7;
+      background-image:
+        radial-gradient(circle at 12% 6%, rgba(252, 236, 227, 0.85) 0%, transparent 38%),
+        radial-gradient(circle at 88% 10%, rgba(230, 240, 234, 0.72) 0%, transparent 38%);
+      color: #2C241E;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      line-height: 1.62; -webkit-font-smoothing: antialiased;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.87em; background: rgba(44, 36, 30, 0.07);
+      padding: 1px 6px; border-radius: 5px; color: #2C241E;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    .inline-link { color: #2B629B; font-weight: 800; text-decoration: none; border-bottom: 1.5px solid rgba(43, 98, 155, 0.35); }
+    .inline-link:hover { color: #D4622A; border-bottom-color: #D4622A; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; text-decoration: none; background: #F4EFE7; color: #2C241E;
+      border: 1px solid rgba(44, 36, 30, 0.13); transition: all 0.16s ease; white-space: nowrap;
+    }
+    .chip:hover { background: #2C241E; color: #FAF6F0; border-color: #2C241E; transform: translateY(-1px); }
+    .chip-warn { background: #FCE3D2; color: #AD3F10; border-color: rgba(212, 98, 42, 0.3); }
+    .chip-warn:hover { background: #D4622A; color: #FFF; }
+    .chip-sage { background: #DDEEE5; color: #1F6046; border-color: rgba(46, 111, 86, 0.25); }
+    .chip-sage:hover { background: #2E6F56; color: #FFF; }
+    .chip-blue { background: #E2EEF9; color: #1E548C; border-color: rgba(43, 98, 155, 0.25); }
+    .chip-blue:hover { background: #2B629B; color: #FFF; }
+    .filter-nav {
+      position: sticky; top: 10px; z-index: 30; display: flex; flex-wrap: wrap; gap: 8px;
+      background: rgba(246, 241, 231, 0.94); backdrop-filter: blur(10px);
+      padding: 10px 14px; border-radius: 18px; border: 1px solid #E8DFD1;
+      box-shadow: 0 6px 18px rgba(44, 36, 30, 0.06); margin-bottom: 20px;
+    }
+    .f-btn {
+      border: 1px solid #E8DFD1; background: #FFF; color: #5E5248;
+      padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .f-btn.active { background: #2C241E; color: #FAF6F0; border-color: #2C241E; }
+    .section-card {
+      background: #FFF; border: 1px solid #E8DFD1; border-radius: 22px;
+      padding: 22px 24px; box-shadow: 0 10px 26px rgba(44, 36, 30, 0.05); margin-bottom: 20px;
+    }
+    .section-card.hidden { display: none; }
+    .deal-card {
+      border-radius: 16px; padding: 16px 18px; border: 1px solid #E8DFD1;
+      background: #FCFBF8; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .deal-s { background: #E6F0EA; border-color: #C7DFD1; }
+    .deal-a { background: #FBF4DE; border-color: #EDDCAE; }
+    .grade { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .grade-s { background: #1F6046; color: #FFF; }
+    .grade-a { background: #B86B14; color: #FFF; }
+    .grade-b { background: #7D7167; color: #FFF; }
+    .grade-urgent { background: #C83A1A; color: #FFF; }
+    .pitfall {
+      margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.75); border-left: 3px solid #D4622A; font-size: 12.5px; color: #5E5248;
+    }
+    .verdict {
+      margin-top: 8px; padding: 7px 10px; border-radius: 10px;
+      background: rgba(46, 111, 86, 0.11); font-size: 12.5px; font-weight: 700; color: #1F6046;
+    }
+    .verdict-warn { background: rgba(184, 107, 20, 0.12); color: #8F5408; }
+    .timeline-box {
+      margin-top: 8px; font-size: 12px; color: #5E5248; display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 6px; background: rgba(44, 36, 30, 0.045); padding: 6px 10px; border-radius: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid rgba(44, 36, 30, 0.08); vertical-align: top; }
+    th { font-weight: 800; color: #2C241E; background: rgba(44, 36, 30, 0.04); }
+    td { color: #5E5248; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="flex flex-wrap items-center justify-between gap-3 mb-4 px-1">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-sm" style="background: linear-gradient(135deg, #FCE3D2, #F5C7AC);">💰</div>
+        <div>
+          <h1 class="text-2xl font-extrabold tracking-tight text-[#2C241E] m-0">AI 优惠羊毛与停服迁移专项雷达</h1>
+          <div class="text-xs sm:text-sm text-[#5E5248] mt-0.5">独立任务 · 6 个月全景（2026.06–12.12）· 半年价格战脉络 + 值不值得抢评级 + 停服红榜</div>
+        </div>
+      </div>
+      <div class="bg-white border border-[#E8DFD1] px-4 py-1.5 rounded-full text-xs font-extrabold text-[#C83A1A] shadow-sm">⏰ 3 天后（12/15）迎来多平台截止潮</div>
+    </header>
+
+    <nav class="filter-nav">
+      <button class="f-btn active" data-filter="all">📑 全部查看</button>
+      <button class="f-btn" data-filter="history">📉 6个月价格战脉络</button>
+      <button class="f-btn" data-filter="grade-s">🔥 S级 · 闭眼冲</button>
+      <button class="f-btn" data-filter="grade-a">⭐ A级 · 按需抢</button>
+      <button class="f-btn" data-filter="deprecations">🚨 停服与涨价红榜</button>
+      <button class="f-btn" data-filter="combos">🧮 抄作业组合</button>
+    </nav>
+
+    <section class="section-card" data-block="history" style="background: linear-gradient(135deg, #FFFDF9 0%, #E8F1FA 100%);">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-base font-extrabold text-[#2C241E]">📉 过去 6 个月（2026.06–12）价格战与降本拐点</h2>
+        <a class="chip chip-blue" href="https://openrouter.ai/state-of-ai-2026" target="_blank" rel="noopener noreferrer">OpenRouter 均价 -84% 报告 ↗</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs text-[#5E5248]">
+        <div class="bg-white/85 p-3 rounded-xl border border-[#D8E5F2]">
+          <strong class="text-[#2B629B]">2026.06 · 暑期换代</strong><br/>OpenAI <code>GPT-5.6</code> 与 Anthropic <code>Claude Sonnet 5</code>（6/30）拉开发布潮。
+        </div>
+        <div class="bg-white/85 p-3 rounded-xl border border-[#D8E5F2]">
+          <strong class="text-[#C83A1A]">2026.07.30 · 暴降 80%</strong><br/>OpenAI 将 <code>GPT-5.6 Luna</code> 降价 80%；Anthropic 大砍缓存读取费，Agent 账单省 70%–75%。
+        </div>
+        <div class="bg-white/85 p-3 rounded-xl border border-[#D8E5F2]">
+          <strong class="text-[#1F6046]">2026.09–11 · 开源倒逼</strong><br/>DeepSeek V4、Qwen4、MiniMax M4 卷出闲时半价与极低缓存价，全年 API 均价跌 84%。
+        </div>
+        <div class="bg-white/85 p-3 rounded-xl border border-[#D8E5F2]">
+          <strong class="text-[#B86B14]">2026.12 · 淘汰与促销</strong><br/>双十二云厂推 Token Plan（防月底清零坑），海外旧模型 12/11–12/15 集中退役。
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" data-block="grade-s">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-[#2C241E]">🔥 S 级 · 闭眼冲（零成本白嫖 / 无过期真优惠）</h2>
+          <p class="text-xs text-[#5E5248] mt-0.5">不花钱或无绑定陷阱，领了绝不亏。</p>
+        </div>
+        <span class="grade grade-s">强烈推荐</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="deal-card deal-s">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-extrabold text-[15px]"><a class="inline-link" href="https://dev.meta.ai" target="_blank" rel="noopener noreferrer">Meta Model API · Muse Ember 1.1 ↗</a></div>
+              <span class="grade grade-urgent">🔥 仅剩 3 天</span>
+            </div>
+            <div class="timeline-box"><span>📅 <strong>2026-12-08</strong> → <strong>12-15 23:59 PST</strong></span><span class="text-[#C83A1A] font-extrabold">剩 3 天</span></div>
+            <p class="text-sm text-[#5E5248] mt-2"><strong>硬核算账：</strong>当前 <strong>$0 全免费</strong>（1M 上下文）；12/16 起正式价仅 <code>$0.07/$0.35</code>（缓存 <code>$0.002</code>）。</p>
+            <div class="pitfall">⚠️ 免费期极短，适合这两天立刻拿批量文档/脚本任务跑测；需海外网络。</div>
+            <div class="verdict">✅ 结论：极值！72 小时内零成本实测，后续付费也白菜价。</div>
+          </div>
+          <div class="mt-3"><a class="chip chip-sage" href="https://dev.meta.ai" target="_blank" rel="noopener noreferrer">直达 dev.meta.ai ↗</a></div>
+        </article>
+
+        <article class="deal-card deal-s">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-extrabold text-[15px]"><a class="inline-link" href="https://cloud.tencent.com/product/tokenhub" target="_blank" rel="noopener noreferrer">腾讯云 TokenHub 新人免费包 ↗</a></div>
+              <span class="grade grade-s">🔥 S 级必领</span>
+            </div>
+            <div class="timeline-box"><span>📅 领券至 <strong>2026-12-31</strong> · 领后有效 <strong>1 年</strong></span><span class="text-[#B86B14] font-extrabold">剩 19 天</span></div>
+            <p class="text-sm text-[#5E5248] mt-2"><strong>硬核算账：</strong>DeepSeek-V4 / GLM-5 / MiniMax / 混元等各赠 <strong>100 万 Tokens</strong>（合计 200 万+），3D 模型另赠 100 积分。</p>
+            <div class="pitfall">⚠️ 主账号限领 1 次，但有效期足足 1 年，完全不催着月底用完。</div>
+            <div class="verdict">✅ 结论：闭眼冲！花 2 分钟领完放兜里管一年。</div>
+          </div>
+          <div class="mt-3"><a class="chip chip-sage" href="https://cloud.tencent.com/product/tokenhub" target="_blank" rel="noopener noreferrer">直达 TokenHub ↗</a></div>
+        </article>
+
+        <article class="deal-card deal-s">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-extrabold text-[15px]"><a class="inline-link" href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener noreferrer">阿里云百炼 · 新客 7,000 万免费包 ↗</a></div>
+              <span class="grade grade-s">🔥 S 级巨额</span>
+            </div>
+            <div class="timeline-box"><span>📅 新客开通即发 · 有效期 <strong>90 天</strong></span><span class="text-[#1F6046] font-extrabold">长期开放</span></div>
+            <p class="text-sm text-[#5E5248] mt-2"><strong>硬核算账：</strong>开通华北 2（北京）地域自动到账 <strong>7,000 万免费 Tokens</strong>，覆盖 Qwen 全系主力模型。</p>
+            <div class="pitfall">⚠️ 仅限实时推理、绑定华北 2（北京）地域；建议要用时再点开通激活。</div>
+            <div class="verdict">✅ 结论：国内最壕新人羊毛！先吃完免费包，别急着买月卡。</div>
+          </div>
+          <div class="mt-3"><a class="chip chip-sage" href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener noreferrer">直达百炼控制台 ↗</a></div>
+        </article>
+
+        <article class="deal-card deal-s">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-extrabold text-[15px]"><a class="inline-link" href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer">DeepSeek V4 峰谷自动半价 ↗</a> &amp; <a class="inline-link" href="https://siliconflow.cn" target="_blank" rel="noopener noreferrer">硅基流动 ↗</a></div>
+              <span class="grade grade-s">🔥 长期底牌</span>
+            </div>
+            <div class="timeline-box"><span>📅 周末全天 + 节假日 + 工作日避开 9-12 &amp; 14-18点</span><span class="text-[#1F6046] font-extrabold">今天全天半价</span></div>
+            <p class="text-sm text-[#5E5248] mt-2"><strong>硬核算账：</strong><code>V4.1-Flash</code> 闲时 <code>$0.15/$0.60</code>、缓存仅 <strong><code>$0.003/M</code></strong>；硅基流动永久免费开源模型适合 Embedding/翻译。</p>
+            <div class="pitfall">⚠️ DeepSeek 仅工作日高峰 2 倍；硅基免费层有动态并发限速。</div>
+            <div class="verdict">✅ 结论：不绑月卡不过期，最稳日常主力底牌。</div>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a class="chip chip-sage" href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer">DeepSeek 定价 ↗</a>
+            <a class="chip chip-blue" href="https://siliconflow.cn" target="_blank" rel="noopener noreferrer">硅基流动 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card" data-block="grade-a">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-[#2C241E]">⭐ A 级 · 按需抢（真降价，但有门槛或过期坑）</h2>
+          <p class="text-xs text-[#5E5248] mt-0.5">先看清「工具限制 / 自然月不结转 / 元旦涨价」再决定掏不掏钱。</p>
+        </div>
+        <span class="grade grade-a">看清限制再买</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="deal-card deal-a">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-extrabold text-[15px]"><a class="inline-link" href="https://ai.google.dev/pricing" target="_blank" rel="noopener noreferrer">Google Gemini 3.8 Flash 尝鲜半价 ↗</a></div>
+              <span class="grade grade-a">⭐ 剩 19 天</span>
+            </div>
+            <div class="timeline-box"><span>📅 截止 <strong>2026-12-31</strong> · 元旦翻倍涨价</span><span class="text-[#B86B14] font-extrabold">剩 19 天</span></div>
+            <p class="text-sm text-[#5E5248] mt-2">本月 <code>$0.75/$3.75</code>（缓存 <code>$0.075</code>），2027/01/01 起翻倍涨回 <code>$1.50/$7.50</code>。另有 <code>Transcribe 1</code> 音频输入降价 37%。</p>
+            <div class="verdict verdict-warn">⚖️ 结论：按量即省无需囤货，大批量任务尽量 12/31 前跑完。</div>
+          </div>
+          <div class="mt-3"><a class="chip chip-blue" href="https://ai.google.dev/pricing" target="_blank" rel="noopener noreferrer">Gemini 定价 ↗</a></div>
+        </article>
+
+        <article class="deal-card deal-a">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-extrabold text-[15px]"><a class="inline-link" href="https://bigmodel.cn" target="_blank" rel="noopener noreferrer">智谱 GLM Coding Plan 5 折积分 ↗</a></div>
+              <span class="grade grade-a">⭐ 剩 12 天</span>
+            </div>
+            <div class="timeline-box"><span>📅 <strong>2026-11-24</strong> → <strong>2026-12-24</strong></span><span class="text-[#B86B14] font-extrabold">剩 12 天</span></div>
+            <p class="text-sm text-[#5E5248] mt-2">调用 <code>GLM-5.3-Flash</code> 仅耗 50% 基础积分（Lite 每 5h 刷新 2,000 / 周 10,000）。</p>
+            <div class="pitfall">⚠️ <strong>仅限官方指定编程工具</strong>（Claude Code / Cline / OpenClaw），工作日 14–18 点高峰可能有系数。</div>
+            <div class="verdict verdict-warn">⚖️ 结论：重度 CLI 编码党很值；主要在 Antigravity 里干活则不必买。</div>
+          </div>
+          <div class="mt-3"><a class="chip chip-warn" href="https://bigmodel.cn" target="_blank" rel="noopener noreferrer">智谱 BigModel ↗</a></div>
+        </article>
+
+        <article class="deal-card deal-a">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-extrabold text-[15px]"><a class="inline-link" href="https://cloud.tencent.com/product/tokenhub" target="_blank" rel="noopener noreferrer">腾讯云 Token Plan 个人版限时折 ↗</a></div>
+              <span class="grade grade-urgent">⭐ 仅剩 3 天</span>
+            </div>
+            <div class="timeline-box"><span>📅 <strong>2026-12-04</strong> → <strong>2026-12-15</strong></span><span class="text-[#C83A1A] font-extrabold">剩 3 天</span></div>
+            <p class="text-sm text-[#5E5248] mt-2">活动期内自动按优惠积分抵扣（Pro 299元/月含 3.2 亿 Tokens）；12/10 起按量计费已改为分钟级出账。</p>
+            <div class="pitfall">⚠️ <strong>大坑：自然月到期清零不结转且 API Key 同步失效！</strong></div>
+            <div class="verdict verdict-warn">⚖️ 结论：月消耗不过亿别囤月卡，白嫖 200 万新人包足够。</div>
+          </div>
+          <div class="mt-3"><a class="chip chip-blue" href="https://cloud.tencent.com/product/tokenhub" target="_blank" rel="noopener noreferrer">TokenHub 套餐 ↗</a></div>
+        </article>
+
+        <article class="deal-card deal-a">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-extrabold text-[15px]"><a class="inline-link" href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener noreferrer">阿里云百炼 Token Plan 首购 ↗</a></div>
+              <span class="grade grade-a">⭐ 12月促销</span>
+            </div>
+            <div class="timeline-box"><span>📅 Lite 原价 39元/月 → 新客首月 ~19.5元</span><span class="text-[#B86B14] font-extrabold">限新客</span></div>
+            <p class="text-sm text-[#5E5248] mt-2">含 20,000 Credits；另有 3–12 个月承诺消费节省计划（最高 5.3 折）。</p>
+            <div class="pitfall">⚠️ 当月未用完不结转、耗尽即停服、绑定地域；另提醒 <strong>Claude 官方无任何优惠码</strong>，谨防假券。</div>
+            <div class="verdict verdict-warn">⚖️ 结论：吃完 7,000 万免费包再考虑试水首月。</div>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a class="chip chip-warn" href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener noreferrer">百炼控制台 ↗</a>
+            <a class="chip" href="https://help.aliyun.com/document_detail/2847367.html" target="_blank" rel="noopener noreferrer">套餐规则 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card" data-block="deprecations" style="background: linear-gradient(180deg, #FDF2EC 0%, #FFFFFF 35%);">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h2 class="text-lg font-extrabold text-[#2C241E]">🚨 停服、退役与涨价红榜（基准日：2026-12-12）</h2>
+        <span class="grade grade-urgent">5 项关键节点</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table>
+          <thead><tr><th>倒计时</th><th>厂商</th><th>停服 / 涨价项目</th><th>真实影响与暗坑</th><th>直达</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="grade grade-urgent">昨日生效</span><br/><span class="text-[11px]">12/11</span></td>
+              <td><strong>OpenAI</strong></td>
+              <td><code>gpt-5</code> 全系、<code>o3</code>/<code>o3-pro</code>、标准 <code>Custom GPTs</code></td>
+              <td>旧 API 直接报错；Custom Actions 需基于 MCP 重建。</td>
+              <td><a class="chip chip-warn" href="https://platform.openai.com/docs/deprecations" target="_blank" rel="noopener noreferrer">迁移清单 ↗</a></td>
+            </tr>
+            <tr>
+              <td><span class="grade grade-urgent">仅剩 3 天</span><br/><span class="text-[11px]">12/15</span></td>
+              <td><strong>OpenAI</strong></td>
+              <td><strong>自助 Fine-Tuning 控制台与管理端点</strong></td>
+              <td><strong>原定明年 1 月提前至 12/15 关停！</strong>速导出训练记录与 Checkpoint。</td>
+              <td><a class="chip chip-warn" href="https://platform.openai.com/docs/deprecations" target="_blank" rel="noopener noreferrer">OpenAI 公告 ↗</a></td>
+            </tr>
+            <tr>
+              <td><span class="grade grade-urgent">仅剩 3 天</span><br/><span class="text-[11px]">12/15</span></td>
+              <td><strong>Google</strong></td>
+              <td><code>gemini-4-argon</code> 退役移除</td>
+              <td>自动路由至消耗更多思考 Token 的 <code>carbon</code>，建议主动切 <code>gemini-4-neon</code>（$3/$15）。</td>
+              <td><a class="chip chip-blue" href="https://ai.google.dev/gemini-api/docs/changelog" target="_blank" rel="noopener noreferrer">Changelog ↗</a></td>
+            </tr>
+            <tr>
+              <td><span class="grade grade-a">剩 19 天</span><br/><span class="text-[11px]">2027/01/01</span></td>
+              <td><strong>Google</strong></td>
+              <td><code>Gemini 3.8 Flash</code> 结束半价</td>
+              <td>元旦零点起翻倍涨回 <code>$1.50 / $7.50</code>。</td>
+              <td><a class="chip chip-blue" href="https://ai.google.dev/pricing" target="_blank" rel="noopener noreferrer">定价页 ↗</a></td>
+            </tr>
+            <tr>
+              <td><span class="grade grade-b">下月关停</span><br/><span class="text-[11px]">2027/01</span></td>
+              <td><strong>World Labs</strong></td>
+              <td>初代 3D 世界平台 <code>Marble</code></td>
+              <td>AMD 收购后全面迁往下一代空间世界模型 <code>Atlas</code>。</td>
+              <td><a class="chip" href="https://www.worldlabs.ai" target="_blank" rel="noopener noreferrer">World Labs ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" data-block="combos" style="background: linear-gradient(180deg, #EFF7F2 0%, #FFFFFF 35%);">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-lg font-extrabold text-[#2C241E]">🧮 直接抄作业：按场景选省钱组合</h2>
+        <span class="grade grade-s">3 套方案</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-[#5E5248]">
+        <div class="deal-card"><div><strong class="text-[#1F6046]">🥇 零成本白嫖组合（¥0）</strong><p class="mt-1">12/31 前领腾讯云 200 万（1年）+ 要用时开通百炼 7,000 万（90天）+ 12/15 前白嫖 Meta Muse Ember 1.1。</p></div></div>
+        <div class="deal-card"><div><strong class="text-[#2B629B]">🥈 极致省钱 API 党</strong><p class="mt-1">夜间/周末跑 DeepSeek V4.1-Flash（半价 + 缓存 $0.003）+ 本月吃满 Gemini 3.8 Flash 半价，<strong>不囤任何不结转月卡</strong>。</p></div></div>
+        <div class="deal-card"><div><strong class="text-[#B86B14]">🥉 重度 CLI 编码党</strong><p class="mt-1">每天重度用 Claude Code / Cline 可趁 12/24 前开 1 月智谱 Coding Plan Lite；若主力在 Antigravity 则直接跳过。</p></div></div>
+      </div>
+    </section>
+  </div>
+  <script>
+    const fBtns = document.querySelectorAll('.f-btn');
+    const blocks = document.querySelectorAll('[data-block]');
+    fBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        fBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const t = btn.dataset.filter;
+        blocks.forEach(bl => bl.classList.toggle('hidden', t !== 'all' && bl.dataset.block !== t));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>

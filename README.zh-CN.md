@@ -10,6 +10,13 @@
 
 **[English](README.md) · [简体中文](README.zh-CN.md) · [在线交互 Demo（暖调便当盒）↗](https://cura-h.github.io/deals-hunter-radar/)**
 
+<br/>
+
+<img src="assets/demo-steam-epic.jpg" alt="deals-hunter-radar 暖调便当盒实机效果图" width="760" />
+
+<sub><i>一句话 Prompt 30 秒直出的真实效果：暖调便当盒卡片、S/A/B/C 值不值得抢评级、精准倒计时、隐藏坑点警示 + Steam / SteamDB / Epic 一键直达。</i><br/>
+<a href="https://cura-h.github.io/deals-hunter-radar/examples/steam-epic-2026.html">🎮 点开体验完整交互样例：Steam 冬促 &amp; Epic 喜加一 ↗</a> · <a href="https://cura-h.github.io/deals-hunter-radar/examples/ai-deals-2026.html">🤖 点开体验完整交互样例：AI 优惠与停服雷达 ↗</a></sub>
+
 </div>
 
 ---
